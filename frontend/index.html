@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>StarLift — Единая система скаутинга спикерских талантов</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="bg-decoration"></div>
+
+<!-- ШАПКА ТОЛЬКО С ЛОГОТИПОМ (без навигации) -->
+<header class="app-header">
+    <div class="header-container">
+      <div class="sber-logo">
+    <div class="logo-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 48 48" fill="none">
+            <defs>
+                <clipPath id="logoClip">
+                    <rect width="23.172413" height="23.172413" transform="translate(12.413574 12.413818)" fill="white" fill-opacity="0"/>
+                </clipPath>
+                <linearGradient x1="1.619638" y1="-0.000002" x2="46.380363" y2="48.000008" id="logoGradient" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#64EE61"/>
+                    <stop offset="1.000000" stop-color="#32B8D3"/>
+                </linearGradient>
+            </defs>
+            <rect rx="16.000000" width="48.000000" height="48.000000" fill="url(#logoGradient)" fill-opacity="1.000000"/>
+            <g clip-path="url(#logoClip)">
+                <path d="M33.17 16.92C33.71 17.62 34.18 18.39 34.55 19.22L24 27L19.59 24.23L19.59 20.91L24 23.67L33.17 16.92Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                <path d="M15.08 23.99C15.08 23.84 15.09 23.69 15.1 23.55L12.42 23.41C12.41 23.6 12.41 23.8 12.41 23.99C12.41 27.19 13.71 30.09 15.8 32.18L17.7 30.29C16.08 28.68 15.08 26.45 15.08 23.99Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                <path d="M24 15.09C24.15 15.09 24.29 15.09 24.44 15.1L24.58 12.42C24.38 12.41 24.19 12.41 24 12.41C20.8 12.41 17.9 13.71 15.8 15.8L17.7 17.7C19.31 16.08 21.54 15.09 24 15.09Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                <path d="M24.01 32.91C23.86 32.91 23.71 32.9 23.56 32.89L23.43 35.57C23.62 35.58 23.81 35.58 24.01 35.58C27.21 35.58 30.1 34.28 32.2 32.19L30.3 30.29C28.69 31.91 26.46 32.91 24.01 32.91Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                <path d="M29.02 16.64L31.27 14.98C29.28 13.37 26.75 12.41 23.99 12.41L23.99 15.09C25.86 15.09 27.59 15.66 29.02 16.64Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                <path d="M35.59 24C35.59 23.29 35.52 22.6 35.4 21.93L32.91 23.76C32.91 23.84 32.91 23.92 32.91 24C32.91 26.62 31.78 28.97 29.98 30.61L31.77 32.59C34.12 30.47 35.59 27.41 35.59 24Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                <path d="M24 32.9C21.38 32.9 19.03 31.77 17.4 29.97L15.41 31.77C17.53 34.11 20.59 35.58 24 35.58L24 32.9Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                <path d="M18.02 17.39L16.22 15.4C13.88 17.52 12.41 20.59 12.41 23.99L15.09 23.99C15.08 21.38 16.22 19.02 18.02 17.39Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+            </g>
+        </svg>
+    </div>
+    <span class="logo-text">StarLift</span>
+</div>
+    </div>
+</header>
+
+<!-- ОКРУГЛАЯ ЛИНИЯ ДАШБОРДА -->
+<div class="dashboard-curve">
+    <div class="tabs-container" id="tabsContainer">
+        <button class="tab-btn active" data-tab="rating">
+            <i class="fas fa-trophy"></i> Рейтинг спикеров
+        </button>
+        <button class="tab-btn" data-tab="candidates">
+            <i class="fas fa-user-plus"></i> Кандидаты на продвижение
+        </button>
+        <button class="tab-btn" data-tab="external">
+            <i class="fas fa-globe"></i> Внешний след
+        </button>
+        <button class="tab-btn" data-tab="blindspots">
+            <i class="fas fa-eye-slash"></i> Слепые зоны
+        </button>
+        <button class="tab-btn" data-tab="topics">
+            <i class="fas fa-chart-pie"></i> Тематический профиль
+        </button>
+        <button class="tab-btn" data-tab="media">
+            <i class="fas fa-photo-video"></i> Медиатека
+        </button>
+    </div>
+</div>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<div class="main-content">
+    <!-- Вкладка 1: Рейтинг спикеров -->
+    <div id="rating-tab" class="tab-content active-tab">
+        <div class="hero-section">
+            <h1><i class="fas fa-trophy"></i> Рейтинг спикеров</h1>
+            <p>Топ-эксперты по NPS, количеству выступлений и влиянию. Объективная оценка вклада в HR-бренд.</p>
+        </div>
+        <div class="filter-panel">
+            <div class="filter-group">
+                <button class="chip-filter" data-filter-type="nps" data-filter-value="high">
+                    <i class="fas fa-star"></i> NPS > 9.4
+                </button>
+                <button class="chip-filter" data-filter-type="topic" data-filter-value="ds">
+                    <i class="fas fa-chart-line"></i> Data Science
+                </button>
+                <button class="chip-filter" data-filter-type="topic" data-filter-value="backend">
+                    <i class="fas fa-code"></i> Backend
+                </button>
+                <button class="chip-filter" data-filter-type="topic" data-filter-value="mobile">
+                    <i class="fas fa-mobile-alt"></i> Mobile
+                </button>
+                <button class="chip-filter" data-filter-type="topic" data-filter-value="ai">
+                    <i class="fas fa-brain"></i> AI/ML
+                </button>
+                <button class="chip-filter" data-filter-type="region" data-filter-value="notMoscow">
+                    <i class="fas fa-map-marker-alt"></i> Не Москва
+                </button>
+                <button class="reset-btn" id="resetFiltersBtn">Сбросить всё</button>
+            </div>
+        </div>
+        <div id="ratingSpeakersContainer" class="speakers-grid"></div>
+    </div>
+
+    <!-- Вкладка 2: Кандидаты на продвижение -->
+    <div id="candidates-tab" class="tab-content">
+        <div class="hero-section">
+            <h1><i class="fas fa-user-plus"></i> Кандидаты на продвижение</h1>
+            <p>AI-отбор: эксперты с высоким потенциалом, готовые выходить на федеральные конференции и ключевые мероприятия.</p>
+        </div>
+        <div id="candidatesContainer" class="speakers-grid"></div>
+        <div class="stat-card" style="background: linear-gradient(135deg, #eef9f5, #e6f3ef);">
+            <i class="fas fa-lightbulb" style="color: #2c9c8a;"></i> <strong>Smart-рекомендация</strong><br>
+            На основе внешнего следа и NPS система предлагает фокус-подготовку для спикеров.
+        </div>
+    </div>
+
+    <!-- Вкладка 3: Внешний след -->
+    <div id="external-tab" class="tab-content">
+        <div class="hero-section">
+            <h1><i class="fas fa-globe"></i> Внешний след</h1>
+            <p>Автоматический сбор выступлений на внешних конференциях, подкастах, митапах. Больше никаких «серых» данных.</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-number">37</div><div>внешних выступлений в Q1 2026</div></div>
+            <div class="stat-card"><div class="stat-number">14</div><div>уникальных площадок</div></div>
+            <div class="stat-card"><div class="stat-number">+48%</div><div>рост видимости vs прошлый год</div></div>
+        </div>
+        <div id="externalSpeakersList" class="speakers-grid"></div>
+    </div>
+
+    <!-- Вкладка 4: Слепые зоны -->
+    <div id="blindspots-tab" class="tab-content">
+        <div class="hero-section">
+            <h1><i class="fas fa-eye-slash"></i> Слепые зоны</h1>
+            <p>Регионы и направления, где требуется усиление спикерского пула. Приоритеты для DevRel и HR-бренда.</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><i class="fas fa-map-marker-alt" style="color: #2c9c8a;"></i> <strong>Владивосток</strong><br><span class="region-badge">0 активных спикеров</span></div>
+            <div class="stat-card"><i class="fas fa-map-marker-alt" style="color: #2c9c8a;"></i> <strong>Калининград</strong><br><span class="region-badge">0 активных спикеров</span></div>
+            <div class="stat-card"><i class="fas fa-map-marker-alt" style="color: #2c9c8a;"></i> <strong>Томск</strong><br><span class="region-badge">1 начинающий спикер</span></div>
+            <div class="stat-card"><i class="fas fa-chart-line" style="color: #2c9c8a;"></i> <strong>Frontend</strong><br><span class="region-badge">дефицит экспертов</span></div>
+        </div>
+        <div class="info-box">
+            <i class="fas fa-bullhorn"></i> <strong>DevRel-план:</strong> запуск менторской программы в регионах до Q3 2026.
+        </div>
+    </div>
+
+    <!-- Вкладка 5: Тематический профиль -->
+    <div id="topics-tab" class="tab-content">
+        <div class="hero-section">
+            <h1><i class="fas fa-chart-pie"></i> Тематический профиль</h1>
+            <p>Анализ экспертизы по направлениям: Data Science, Backend, AI/ML, Mobile, Architecture и другие.</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-number" id="topicDsTotal">0</div><div>Data Science экспертов</div></div>
+            <div class="stat-card"><div class="stat-number" id="topicBackendTotal">0</div><div>Backend экспертов</div></div>
+            <div class="stat-card"><div class="stat-number" id="topicAiTotal">0</div><div>AI/ML экспертов</div></div>
+            <div class="stat-card"><div class="stat-number" id="topicMobileTotal">0</div><div>Mobile экспертов</div></div>
+        </div>
+        <div id="topicsGrid" class="speakers-grid"></div>
+    </div>
+
+    <!-- Вкладка 6: Медиатека -->
+    <div id="media-tab" class="tab-content">
+        <div class="hero-section">
+            <h1><i class="fas fa-photo-video"></i> Медиатека</h1>
+            <p>Центральное хранилище записей выступлений, презентаций и материалов для продвижения HR-бренда.</p>
+        </div>
+        <div class="media-list">
+            <div class="media-item"><i class="fas fa-play-circle"></i> <div><strong>«Как ИИ меняет банкинг»</strong><br><span style="font-size:0.75rem; color:#6e8b9b;">Анна Воронцова, конференция AI Journey 2025</span></div></div>
+            <div class="media-item"><i class="fas fa-file-powerpoint"></i> <div><strong>«Архитектура высоких нагрузок»</strong><br><span style="font-size:0.75rem; color:#6e8b9b;">Дмитрий Кузнецов, митап Сбера</span></div></div>
+            <div class="media-item"><i class="fas fa-headphones"></i> <div><strong>Подкаст: «Карьерный путь инженера в Сбере»</strong><br><span style="font-size:0.75rem; color:#6e8b9b;">Елена Соколова</span></div></div>
+            <div class="media-item"><i class="fas fa-video"></i> <div><strong>Запись: ML в production</strong><br><span style="font-size:0.75rem; color:#6e8b9b;">экспертный трек DevRel 2026</span></div></div>
+            <div class="media-item"><i class="fas fa-chalkboard-user"></i> <div><strong>Вебинар: «Как подготовить спикера к внешней конференции»</strong></div></div>
+        </div>
+    </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
