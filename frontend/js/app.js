@@ -1,11 +1,9 @@
-// ========== СОСТОЯНИЕ ФИЛЬТРОВ ==========
 let ratingFilters = {
     npsHigh: false,
     topics: new Set(),
     notMoscow: false
 };
 
-// ========== ФУНКЦИЯ ОТРИСОВКИ КАРТОЧЕК ==========
 function renderSpeakers(containerId, speakers, showPotentialBadge = false) {
     const container = document.getElementById(containerId);
     if (!container) return;
@@ -36,7 +34,6 @@ function renderSpeakers(containerId, speakers, showPotentialBadge = false) {
     `).join('');
 }
 
-// ========== ФИЛЬТРАЦИЯ ДЛЯ РЕЙТИНГА ==========
 function getFilteredSpeakersForRating() {
     let filtered = [...speakersData];
     
@@ -67,17 +64,13 @@ function updateRatingTab() {
     renderSpeakers('ratingSpeakersContainer', filtered, false);
 }
 
-// ========== ОБНОВЛЕНИЕ ВСЕХ ВКЛАДОК ==========
 function updateAllTabs() {
-    // Кандидаты на продвижение
     const candidates = speakersData.filter(s => s.potential === true);
     renderSpeakers('candidatesContainer', candidates, true);
     
-    // Внешний след
     const externalSpeakers = speakersData.filter(s => s.externalTalks > 0);
     renderSpeakers('externalSpeakersList', externalSpeakers, false);
     
-    // Тематический профиль
     document.getElementById('topicDsTotal').innerHTML = speakersData.filter(s => s.topics.some(t => t.includes('Data Science'))).length;
     document.getElementById('topicBackendTotal').innerHTML = speakersData.filter(s => s.topics.some(t => t.includes('Backend'))).length;
     document.getElementById('topicAiTotal').innerHTML = speakersData.filter(s => s.topics.some(t => t.includes('AI') || t.includes('ML'))).length;
@@ -85,7 +78,6 @@ function updateAllTabs() {
     renderSpeakers('topicsGrid', speakersData, false);
 }
 
-// ========== НАСТРОЙКА ФИЛЬТРОВ ==========
 function setupFilters() {
     const chips = document.querySelectorAll('.chip-filter');
     
@@ -106,7 +98,6 @@ function setupFilters() {
                 }
             }
             
-            // Обновляем стили кнопок
             chips.forEach(c => {
                 const cType = c.getAttribute('data-filter-type');
                 const cValue = c.getAttribute('data-filter-value');
@@ -135,19 +126,14 @@ function setupFilters() {
     }
 }
 
-// ========== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ==========
 function setupTabs() {
     const tabs = document.querySelectorAll('.tab-btn');
     
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
             const tabId = tab.getAttribute('data-tab');
-            
-            // Обновляем активные кнопки
             tabs.forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
-            
-            // Обновляем контент
             document.querySelectorAll('.tab-content').forEach(content => {
                 content.classList.remove('active-tab');
             });
@@ -156,7 +142,6 @@ function setupTabs() {
     });
 }
 
-// ========== ИНИЦИАЛИЗАЦИЯ ==========
 document.addEventListener('DOMContentLoaded', () => {
     updateRatingTab();
     updateAllTabs();

@@ -1,4 +1,3 @@
-// БАЗА ДАННЫХ СПИКЕРОВ
 const speakersData = [
     { id: 1, name: "Анна Воронцова", city: "Новосибирск", nps: 9.7, topics: ["Data Science", "AI/ML"], externalTalks: 4, potential: true, regionMoscow: false },
     { id: 2, name: "Дмитрий Кузнецов", city: "Екатеринбург", nps: 9.5, topics: ["Backend", "Architecture"], externalTalks: 3, potential: true, regionMoscow: false },

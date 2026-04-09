@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>StarLift — Личный кабинет спикера</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+<div class="bg-decoration"></div>
+
+<header class="app-header">
+    <div class="header-container">
+        <div class="sber-logo" onclick="window.location.href='index.html'">
+            <div class="logo-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 48 48" fill="none">
+                    <defs>
+                        <clipPath id="logoClip">
+                            <rect width="23.172413" height="23.172413" transform="translate(12.413574 12.413818)" fill="white" fill-opacity="0"/>
+                        </clipPath>
+                        <linearGradient x1="1.619638" y1="-0.000002" x2="46.380363" y2="48.000008" id="logoGradient" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#64EE61"/>
+                            <stop offset="1.000000" stop-color="#32B8D3"/>
+                        </linearGradient>
+                    </defs>
+                    <rect rx="16.000000" width="48.000000" height="48.000000" fill="url(#logoGradient)" fill-opacity="1.000000"/>
+                    <g clip-path="url(#logoClip)">
+                        <path d="M33.17 16.92C33.71 17.62 34.18 18.39 34.55 19.22L24 27L19.59 24.23L19.59 20.91L24 23.67L33.17 16.92Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                        <path d="M15.08 23.99C15.08 23.84 15.09 23.69 15.1 23.55L12.42 23.41C12.41 23.6 12.41 23.8 12.41 23.99C12.41 27.19 13.71 30.09 15.8 32.18L17.7 30.29C16.08 28.68 15.08 26.45 15.08 23.99Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                        <path d="M24 15.09C24.15 15.09 24.29 15.09 24.44 15.1L24.58 12.42C24.38 12.41 24.19 12.41 24 12.41C20.8 12.41 17.9 13.71 15.8 15.8L17.7 17.7C19.31 16.08 21.54 15.09 24 15.09Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                        <path d="M24.01 32.91C23.86 32.91 23.71 32.9 23.56 32.89L23.43 35.57C23.62 35.58 23.81 35.58 24.01 35.58C27.21 35.58 30.1 34.28 32.2 32.19L30.3 30.29C28.69 31.91 26.46 32.91 24.01 32.91Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                        <path d="M29.02 16.64L31.27 14.98C29.28 13.37 26.75 12.41 23.99 12.41L23.99 15.09C25.86 15.09 27.59 15.66 29.02 16.64Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                        <path d="M35.59 24C35.59 23.29 35.52 22.6 35.4 21.93L32.91 23.76C32.91 23.84 32.91 23.92 32.91 24C32.91 26.62 31.78 28.97 29.98 30.61L31.77 32.59C34.12 30.47 35.59 27.41 35.59 24Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                        <path d="M24 32.9C21.38 32.9 19.03 31.77 17.4 29.97L15.41 31.77C17.53 34.11 20.59 35.58 24 35.58L24 32.9Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                        <path d="M18.02 17.39L16.22 15.4C13.88 17.52 12.41 20.59 12.41 23.99L15.09 23.99C15.08 21.38 16.22 19.02 18.02 17.39Z" fill="#FFFFFF" fill-opacity="1.000000" fill-rule="nonzero"/>
+                    </g>
+                </svg>
+            </div>
+            <span class="logo-text">StarLift</span>
+        </div>
+        <div class="header-badge">
+            <i class="fas fa-microphone-alt"></i>
+            <span>Единая система скаутинга спикерских талантов</span>
+        </div>
+        <div class="user-menu" id="userMenu">
+            <a href="index.html" class="dashboard-link">
+                <i class="fas fa-chart-line"></i> Дашборд
+            </a>
+            <span class="user-name" id="userName">speaker</span>
+            <span class="user-role speaker" id="userRole">Спикер</span>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Выйти
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="main-content">
+    <div class="profile-container">
+        <aside class="profile-sidebar">
+            <div class="profile-avatar">
+                <div class="avatar-circle">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 id="profileName">Загрузка...</h3>
+                <p class="profile-role" id="profileRole">Спикер</p>
+            </div>
+            <nav class="profile-nav">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <i class="fas fa-chart-line"></i> Обзор
+                </a>
+                <a href="#" class="nav-item" data-section="events">
+                    <i class="fas fa-calendar-alt"></i> Мои выступления
+                </a>
+                <a href="#" class="nav-item" data-section="media">
+                    <i class="fas fa-photo-video"></i> Медиатека
+                </a>
+                <a href="#" class="nav-item" data-section="feedback">
+                    <i class="fas fa-star"></i> Обратная связь
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i> Настройки
+                </a>
+            </nav>
+        </aside>
+
+        <div class="profile-content">
+            <div id="section-overview" class="profile-section active-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Обзор</h2>
+                    <p>Ваша статистика и достижения</p>
+                </div>
+                <div class="stats-cards">
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-microphone-alt"></i></div><div class="stat-info"><span class="stat-value" id="totalEvents">12</span><span class="stat-label">Выступлений</span></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-star"></i></div><div class="stat-info"><span class="stat-value" id="avgNps">9.6</span><span class="stat-label">Средний NPS</span></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-info"><span class="stat-value" id="totalAudience">1240</span><span class="stat-label">Всего слушателей</span></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-trophy"></i></div><div class="stat-info"><span class="stat-value" id="potentialScore">87</span><span class="stat-label">Потенциал роста</span></div></div>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-chart-simple"></i> Динамика выступлений</h3>
+                    <div class="chart-placeholder"><div class="chart-bars"><div class="bar-item"><div class="bar" style="height:40px"></div><span>Янв</span></div><div class="bar-item"><div class="bar" style="height:55px"></div><span>Фев</span></div><div class="bar-item"><div class="bar" style="height:35px"></div><span>Мар</span></div><div class="bar-item"><div class="bar" style="height:70px"></div><span>Апр</span></div><div class="bar-item"><div class="bar" style="height:60px"></div><span>Май</span></div><div class="bar-item"><div class="bar" style="height:85px"></div><span>Июн</span></div></div></div>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-lightbulb"></i> Рекомендации</h3>
+                    <ul class="recommendations-list"><li><i class="fas fa-arrow-right"></i> Вас рекомендуют для конференции TechLead 2026</li><li><i class="fas fa-arrow-right"></i> Добавьте новое выступление в разделе "Мои выступления"</li><li><i class="fas fa-arrow-right"></i> Ваш NPS вырос на 0.3 за последний месяц</li></ul>
+                </div>
+            </div>
+
+            <div id="section-events" class="profile-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Мои выступления</h2>
+                    <button class="btn-add" id="addEventBtn"><i class="fas fa-plus"></i> Добавить выступление</button>
+                </div>
+                <div id="eventsList" class="events-list"></div>
+            </div>
+
+            <div id="section-media" class="profile-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-photo-video"></i> Медиатека</h2>
+                    <button class="btn-add" id="addMediaBtn"><i class="fas fa-upload"></i> Загрузить</button>
+                </div>
+                <div id="mediaList" class="media-grid"></div>
+            </div>
+
+            <div id="section-feedback" class="profile-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-star"></i> Обратная связь</h2>
+                </div>
+                <div id="feedbackList" class="feedback-list"></div>
+            </div>
+
+            <div id="section-settings" class="profile-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> Настройки профиля</h2>
+                </div>
+                <form id="profileSettingsForm" class="settings-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ФИО</label>
+                            <input type="text" id="settingsFullName">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="settingsEmail" readonly style="background:#f5f5f5;">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Город</label>
+                            <input type="text" id="settingsCity">
+                        </div>
+                        <div class="form-group">
+                            <label>Должность</label>
+                            <input type="text" id="settingsPosition">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Темы выступлений</label>
+                        <div class="topics-selector">
+                            <label class="topic-checkbox"><input type="checkbox" value="Data Science" checked> Data Science</label>
+                            <label class="topic-checkbox"><input type="checkbox" value="AI/ML" checked> AI/ML</label>
+                            <label class="topic-checkbox"><input type="checkbox" value="Backend"> Backend</label>
+                            <label class="topic-checkbox"><input type="checkbox" value="Mobile"> Mobile</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Сохранить изменения</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/auth.js"></script>
+<script>
+    function loadUserDataToProfile() {
+        const user = getCurrentUser();
+        if (user) {
+            // Обновляем имя в шапке
+            const userNameSpan = document.getElementById('userName');
+            if (userNameSpan) userNameSpan.textContent = user.name;
+            
+            // Обновляем имя в профиле
+            const profileName = document.getElementById('profileName');
+            if (profileName) profileName.textContent = user.name;
+            
+            // Обновляем роль
+            const profileRole = document.getElementById('profileRole');
+            if (profileRole) profileRole.textContent = user.role === 'speaker' ? 'Спикер' : 'DevRel';
+            
+            // Обновляем форму настроек
+            const settingsFullName = document.getElementById('settingsFullName');
+            const settingsEmail = document.getElementById('settingsEmail');
+            const settingsCity = document.getElementById('settingsCity');
+            const settingsPosition = document.getElementById('settingsPosition');
+            
+            if (settingsFullName) settingsFullName.value = user.name || '';
+            if (settingsEmail) settingsEmail.value = user.email || '';
+            if (settingsCity) settingsCity.value = user.city || '';
+            if (settingsPosition) settingsPosition.value = user.position || '';
+        }
+    }
+    
+    // Обновление настроек профиля с сохранением
+    function setupProfileSettingsWithSave() {
+        const form = document.getElementById('profileSettingsForm');
+        if (!form) return;
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const user = getCurrentUser();
+            if (user) {
+                // Обновляем данные пользователя
+                user.name = document.getElementById('settingsFullName').value;
+                user.city = document.getElementById('settingsCity').value;
+                user.position = document.getElementById('settingsPosition').value;
+                
+                // Сохраняем обновлённые данные
+                localStorage.setItem('starlift_user', JSON.stringify(user));
+                
+                // Также сохраняем в отдельный ключ для постоянного хранения
+                localStorage.setItem(`user_${user.email}`, JSON.stringify(user));
+                
+                // Обновляем отображение
+                loadUserDataToProfile();
+                
+                alert('Изменения сохранены!');
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        checkAuth();
+        displayUserInfo();
+        loadUserDataToProfile();
+        loadSpeakerEvents();
+        loadSpeakerMedia();
+        loadFeedback();
+        setupProfileNavigation();
+        setupProfileSettingsWithSave();
+        
+        // Обработчик для кнопки добавления выступления
+        const addEventBtn = document.getElementById('addEventBtn');
+        if (addEventBtn) {
+            addEventBtn.addEventListener('click', () => {
+                alert('Форма добавления выступления (в разработке)');
+            });
+        }
+        
+        // Обработчик для кнопки загрузки медиа
+        const addMediaBtn = document.getElementById('addMediaBtn');
+        if (addMediaBtn) {
+            addMediaBtn.addEventListener('click', () => {
+                alert('Форма загрузки медиа (в разработке)');
+            });
+        }
+    });
+</script>
+</body>
+</html>
