@@ -1,0 +1,132 @@
+.app-header {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(44, 156, 138, 0.15);
+    padding: 0.75rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 101;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.sber-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sber-logo:hover {
+    transform: scale(1.02);
+}
+
+.logo-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.logo-text {
+    font-size: 1.4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1a2c3c, #2c9c8a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.3px;
+}
+
+.header-badge {
+    background: linear-gradient(135deg, #f0f9f7, #e6f3ef);
+    padding: 0.4rem 1rem;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #2c9c8a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f0f7f5;
+    padding: 0.3rem 0.3rem 0.3rem 1.2rem;
+    border-radius: 60px;
+    transition: all 0.2s ease;
+}
+
+.user-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1a2c3c;
+}
+
+.user-role {
+    padding: 0.25rem 0.9rem;
+    border-radius: 40px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: white;
+    color: #2c9c8a;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.user-role.speaker {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    color: #2e7d32;
+}
+
+.user-role.devrel {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    color: #6a1b9a;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ef5350;
+    border: none;
+    padding: 0.45rem 1.2rem;
+    border-radius: 40px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.logout-btn i {
+    font-size: 0.8rem;
+}
+
+.logout-btn:hover {
+    background: #e53935;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(229, 57, 53, 0.3);
+}
+
+.logout-btn:active {
+    transform: translateY(1px);
+}

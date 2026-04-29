@@ -1,0 +1,95 @@
+.dashboard-link, .profile-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(44, 156, 138, 0.1);
+    border: 1px solid rgba(44, 156, 138, 0.2);
+    padding: 0.45rem 1rem;
+    border-radius: 40px;
+    color: #2c9c8a;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+
+.dashboard-link:hover, .profile-link:hover {
+    background: rgba(44, 156, 138, 0.2);
+    transform: translateY(-1px);
+}
+
+.dashboard-curve {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(4px);
+    border-radius: 0 0 40px 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+    position: sticky;
+    top: 60px;
+    z-index: 100;
+    border-bottom: 1px solid rgba(44, 156, 138, 0.2);
+}
+
+.tabs-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: visible;
+    scrollbar-width: none;
+}
+
+.dashboard-curve::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2c9c8a, #5fc3b3, #2c9c8a);
+    border-radius: 3px 3px 0 0;
+}
+
+.tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: transparent;
+    border: none;
+    color: #5a6e7c;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.tab-btn i {
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+}
+
+.tab-btn:hover {
+    color: #2c9c8a;
+    background: rgba(44, 156, 138, 0.05);
+}
+
+.tab-btn:hover i {
+    transform: translateY(-2px);
+}
+
+.tab-btn.active {
+    color: #2c9c8a;
+    border-bottom-color: #2c9c8a;
+}
+
+.tab-btn.active i {
+    transform: translateY(-1px);
+}
+
+.tabs-container::-webkit-scrollbar {
+    display: none;
+}
