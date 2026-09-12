@@ -1,0 +1,1433 @@
+openapi: 3.0.3
+info:
+  title: StarLift integration API
+  version: 1.0.0
+  description: Runtime contract for supplied backend. Canonical speaker IDs are speakers.id;
+    users.id is userId. See DECISIONS.md for behavior and aliases.
+servers:
+- url: http://localhost:8080
+security:
+- bearerAuth: []
+paths:
+  /health:
+    get:
+      summary: Health
+      description: 'Roles: Public'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      security: []
+  /users:
+    post:
+      summary: Register speaker
+      description: 'Roles: Public; role is always SPEAKER'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    format: int64
+                  name:
+                    type: string
+                  email:
+                    type: string
+                  role:
+                    type: string
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+                city:
+                  type: string
+                position:
+                  type: string
+              required:
+              - name
+              - email
+              - password
+  /api/auth/login:
+    post:
+      summary: Login
+      description: 'Roles: Public'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+              - email
+              - password
+  /api/auth/me:
+    get:
+      summary: Current user
+      description: 'Roles: Authenticated'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  userId:
+                    type: integer
+                    format: int64
+                  email:
+                    type: string
+                  role:
+                    type: string
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+  /api/performances:
+    post:
+      summary: Create report
+      description: 'Roles: ADMIN/DEVREL/COMMUNICATOR; SPEAKER self-report only; bot
+        requires full_name, event_date, city, venue_type; parser requires full_name_hint,
+        accepts null date, forbids speaker_id; manual needs full_name or speaker_id.'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Performance'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                speaker_id: &id027
+                  type: integer
+                  format: int64
+                  nullable: true
+                conference_id: &id028
+                  type: integer
+                  format: int64
+                  nullable: true
+                full_name: &id029
+                  type: string
+                  nullable: true
+                full_name_hint: &id030
+                  type: string
+                  nullable: true
+                title: &id001
+                  type: string
+                event_date: &id004
+                  type: string
+                  format: date
+                  nullable: true
+                city: &id002
+                  type: string
+                  nullable: true
+                venue_type: &id003
+                  type: string
+                  enum:
+                  - internal
+                  - external
+                  nullable: true
+                source: &id031
+                  type: string
+                  enum:
+                  - bot
+                  - qr
+                  - parser
+                  - manual
+                source_url: &id005
+                  type: string
+                  format: uri
+                  nullable: true
+                reported_by_self:
+                  type: boolean
+              required:
+              - title
+    get:
+      summary: List performances
+      description: 'Roles: Authenticated'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Performance'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+  /api/performances/{id}:
+    get:
+      summary: Get performance
+      description: 'Roles: Authenticated'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Performance'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    patch:
+      summary: Edit pending performance
+      description: 'Roles: ADMIN/DEVREL'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Performance'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: *id001
+                city: *id002
+                venue_type: *id003
+                event_date: *id004
+                source_url: *id005
+  /api/verification-queue:
+    get:
+      summary: Queue including reports with no candidates
+      description: 'Roles: ADMIN/DEVREL'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QueueEntry'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+  /api/performances/{id}/verify:
+    patch:
+      summary: Confirm or reject whole performance
+      description: 'Roles: ADMIN/DEVREL; 409 for ambiguous identity. Choose one optional
+        ID for confirm.'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Performance'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action:
+                  type: string
+                  enum:
+                  - confirm
+                  - reject
+                match_candidate_id:
+                  type: integer
+                  format: int64
+                speaker_id:
+                  type: integer
+                  format: int64
+              required:
+              - action
+  /api/matching:
+    post:
+      summary: Find candidates without attaching speaker
+      description: 'Roles: ADMIN/DEVREL'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MatchCandidate'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                performanceId:
+                  type: integer
+                  format: int64
+                speakerName:
+                  type: string
+              required:
+              - performanceId
+              - speakerName
+  /api/matching/performance/{id}:
+    get:
+      summary: Get candidates
+      description: 'Roles: ADMIN/DEVREL'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MatchCandidate'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+  /api/matching/candidates/{id}:
+    get:
+      summary: Get candidate
+      description: 'Roles: ADMIN/DEVREL'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchCandidate'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+  /api/performances/by-token/{qr_token}:
+    get:
+      summary: Resolve verified performance QR
+      description: 'Roles: Public'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    format: int64
+                  speaker_full_name:
+                    type: string
+                  title:
+                    type: string
+                  event_date:
+                    type: string
+                    format: date
+                    nullable: true
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      security: []
+      parameters:
+      - name: qr_token
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/performances/{id}/qr:
+    get:
+      summary: QR image for a verified performance
+      description: 'Roles: Authenticated'
+      responses:
+        '200':
+          description: Success
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+  /api/nps:
+    post:
+      summary: Anonymous audience rating
+      description: 'Roles: Public; verified performance only'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    format: int64
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                performance_id:
+                  type: integer
+                  format: int64
+                score:
+                  type: integer
+                  minimum: 0
+                  maximum: 10
+                comment:
+                  type: string
+                  maxLength: 1000
+                  nullable: true
+              required:
+              - performance_id
+              - score
+  /api/speakers:
+    get:
+      summary: Speaker cards
+      description: 'Roles: Authenticated'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Speaker'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: city
+        in: query
+        schema:
+          type: string
+      - name: topic
+        in: query
+        schema:
+          type: string
+      - name: regionMoscow
+        in: query
+        schema:
+          type: boolean
+      - name: minNps
+        in: query
+        schema:
+          type: number
+      - name: potential
+        in: query
+        schema:
+          type: boolean
+      - name: promotionCandidate
+        in: query
+        schema:
+          type: boolean
+    post:
+      summary: Create profile for existing speaker user
+      description: 'Roles: ADMIN/DEVREL/COMMUNICATOR; registration already creates
+        a profile'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Speaker'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: integer
+                  format: int64
+                city:
+                  type: string
+                position:
+                  type: string
+              required:
+              - userId
+  /api/speakers/{id}:
+    get:
+      summary: Speaker card
+      description: 'Roles: Authenticated'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Speaker'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    patch:
+      summary: Update profile
+      description: 'Roles: ADMIN/DEVREL'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Speaker'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                city:
+                  type: string
+                  nullable: true
+                position:
+                  type: string
+                  nullable: true
+                sberId:
+                  type: string
+                  nullable: true
+                isVerified:
+                  type: boolean
+  /api/speaker-topics:
+    post:
+      summary: Add expertise
+      description: 'Roles: ADMIN/DEVREL/COMMUNICATOR'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    format: int64
+                  speakerId:
+                    type: integer
+                    format: int64
+                  topic:
+                    type: string
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                speakerId:
+                  type: integer
+                  format: int64
+                topic:
+                  type: string
+              required:
+              - speakerId
+              - topic
+  /api/evaluations:
+    post:
+      summary: Evaluate performance; evaluator from JWT
+      description: 'Roles: ADMIN/DEVREL/COMMUNICATOR/SPEAKER'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: &id014
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    format: int64
+                  evaluatorId:
+                    type: integer
+                    format: int64
+                  performanceId: &id006
+                    type: integer
+                    format: int64
+                  scoreStructure: &id007
+                    type: integer
+                    minimum: 1
+                    maximum: 5
+                  scoreExpertise: &id008
+                    type: integer
+                    minimum: 1
+                    maximum: 5
+                  scoreDelivery: &id009
+                    type: integer
+                    minimum: 1
+                    maximum: 5
+                  scoreAudience: &id010
+                    type: integer
+                    minimum: 1
+                    maximum: 5
+                  scoreMaterials: &id011
+                    type: integer
+                    minimum: 1
+                    maximum: 5
+                  recommend: &id012
+                    type: boolean
+                  comment: &id013
+                    type: string
+                    maxLength: 1000
+                    nullable: true
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                performanceId: *id006
+                scoreStructure: *id007
+                scoreExpertise: *id008
+                scoreDelivery: *id009
+                scoreAudience: *id010
+                scoreMaterials: *id011
+                recommend: *id012
+                comment: *id013
+              required:
+              - performanceId
+              - scoreStructure
+              - scoreExpertise
+              - scoreDelivery
+              - scoreAudience
+              - scoreMaterials
+              - recommend
+  /api/evaluations/performance/{id}:
+    get:
+      summary: Evaluations for performance
+      description: 'Roles: Authenticated'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items: *id014
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+  /api/media:
+    get:
+      summary: Search media by title
+      description: 'Roles: Authenticated'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items: &id015
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      format: int64
+                    performanceId: &id016
+                      type: integer
+                      format: int64
+                    mediaType: &id017
+                      type: string
+                      enum:
+                      - video
+                      - slides
+                      - article
+                      - other
+                    url: &id018
+                      type: string
+                      format: uri
+                    title: &id019
+                      type: string
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: q
+        in: query
+        schema:
+          type: string
+      - name: mediaType
+        in: query
+        schema:
+          type: string
+      - name: performanceId
+        in: query
+        schema:
+          type: integer
+          format: int64
+    post:
+      summary: Create material
+      description: 'Roles: ADMIN/DEVREL/COMMUNICATOR/SPEAKER'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema: *id015
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                performanceId: *id016
+                mediaType: *id017
+                url: *id018
+                title: *id019
+              required:
+              - performanceId
+              - mediaType
+              - url
+              - title
+  /api/media/performance/{id}:
+    get:
+      summary: Materials for performance
+      description: 'Roles: Authenticated'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items: *id015
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+  /api/events:
+    get:
+      summary: Events
+      description: 'Roles: Authenticated'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      format: int64
+                    title: &id020
+                      type: string
+                    description: &id021
+                      type: string
+                      nullable: true
+                    startDate: &id022
+                      type: string
+                      format: date
+                    endDate: &id023
+                      type: string
+                      format: date
+                    location: &id024
+                      type: string
+                      nullable: true
+                    organizerId: &id025
+                      type: integer
+                      format: int64
+                      nullable: true
+                    venueType: &id026
+                      type: string
+                      enum:
+                      - internal
+                      - external
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+    post:
+      summary: Create event
+      description: 'Roles: ADMIN/DEVREL/COMMUNICATOR'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    format: int64
+                  title: *id020
+                  description: *id021
+                  startDate: *id022
+                  endDate: *id023
+                  location: *id024
+                  organizerId: *id025
+                  venueType: *id026
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: *id020
+                description: *id021
+                startDate: *id022
+                endDate: *id023
+                location: *id024
+                organizerId: *id025
+                venueType: *id026
+              required:
+              - title
+              - startDate
+              - endDate
+              - venueType
+  /api/dashboard/rating:
+    get:
+      summary: Verified-only rating
+      description: 'Roles: ADMIN/DEVREL/COMMUNICATOR'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rating'
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+      parameters:
+      - name: city
+        in: query
+        schema:
+          type: string
+      - name: topic
+        in: query
+        schema:
+          type: string
+      - name: regionMoscow
+        in: query
+        schema:
+          type: boolean
+      - name: minRating
+        in: query
+        schema:
+          type: number
+  /api/dashboard/candidates:
+    get:
+      summary: Recommended speakers
+      description: 'Roles: ADMIN/DEVREL/COMMUNICATOR'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    speakerId: &id032
+                      type: integer
+                      format: int64
+                    speakerName: &id033
+                      type: string
+                    performancesCount: &id034
+                      type: integer
+                      format: int64
+                    averageEvaluationScore: &id035
+                      type: number
+                      nullable: true
+                    averageNpsScore: &id036
+                      type: number
+                      nullable: true
+                    overallRating: &id037
+                      type: number
+                      nullable: true
+                    city:
+                      type: string
+                      nullable: true
+                    position:
+                      type: string
+                      nullable: true
+                    potential:
+                      type: boolean
+                    promotionCandidate:
+                      type: boolean
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+  /api/dashboard/blind-spots:
+    get:
+      summary: Cities and topics with fewer than 2 performances
+      description: 'Roles: ADMIN/DEVREL/COMMUNICATOR'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                      - city
+                      - topic
+                    value:
+                      type: string
+                    performancesCount:
+                      type: integer
+                      format: int64
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+  /api/export/speakers.csv:
+    get:
+      summary: Export computed speaker cards
+      description: 'Roles: ADMIN/DEVREL/COMMUNICATOR'
+      responses:
+        '200':
+          description: Success
+          content:
+            text/csv:
+              schema:
+                type: string
+        '400':
+          description: Invalid request
+        '401':
+          description: Login required or invalid credentials
+        '403':
+          description: Role forbidden
+        '404':
+          description: Not found
+        '409':
+          description: 'Conflict: identity selection or final state'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Performance:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        speaker_id: *id027
+        conference_id: *id028
+        full_name: *id029
+        full_name_hint: *id030
+        title: *id001
+        event_date: *id004
+        city: *id002
+        venue_type: *id003
+        source: *id031
+        source_url: *id005
+        status:
+          type: string
+          enum:
+          - pending_verification
+          - self_reported
+          - parsed_unverified
+          - verified
+          - rejected
+        qr_token:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - status
+    Speaker:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        userId:
+          type: integer
+          format: int64
+        name:
+          type: string
+        fullName:
+          type: string
+        email:
+          type: string
+        sberId:
+          type: string
+          nullable: true
+        isVerified:
+          type: boolean
+        city:
+          type: string
+          nullable: true
+        position:
+          type: string
+          nullable: true
+        topics:
+          type: array
+          items:
+            type: string
+        regionMoscow:
+          type: boolean
+        externalTalksCount:
+          type: integer
+          format: int64
+        nps:
+          type: number
+          nullable: true
+        potential:
+          type: boolean
+        promotionCandidate:
+          type: boolean
+        rating:
+          type: number
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+          nullable: true
+    MatchCandidate:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        performance_id:
+          type: integer
+          format: int64
+        speaker_id:
+          type: integer
+          format: int64
+          nullable: true
+        full_name:
+          type: string
+          nullable: true
+        score:
+          type: number
+          minimum: 0
+          maximum: 1
+        status:
+          type: string
+          enum:
+          - pending
+          - confirmed
+          - rejected
+    QueueEntry:
+      allOf:
+      - $ref: '#/components/schemas/Performance'
+      - type: object
+        properties:
+          match_score:
+            type: number
+            minimum: 0
+            maximum: 1
+            nullable: true
+          candidates:
+            type: array
+            items:
+              $ref: '#/components/schemas/MatchCandidate'
+    Error:
+      type: object
+      properties:
+        timestamp:
+          type: string
+        status:
+          type: integer
+          format: int64
+        error:
+          type: string
+        message:
+          type: string
+        path:
+          type: string
+    Rating:
+      type: object
+      properties:
+        speakerId: *id032
+        speakerName: *id033
+        performancesCount: *id034
+        averageEvaluationScore: *id035
+        averageNpsScore: *id036
+        overallRating: *id037

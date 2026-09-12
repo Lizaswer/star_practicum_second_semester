@@ -1,0 +1,19 @@
+﻿# Node
+node_modules/
+frontend/build/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Java
+target/
+*.class
+
+# Секреты
+.env
+
+# IDE
+.vscode/
+.idea/

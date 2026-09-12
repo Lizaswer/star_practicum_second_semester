@@ -215,4 +215,22 @@
     .btn-primary {
         padding: 0.85rem;
     }
+    .link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: #2c9c8a;
+    font-weight: 600;
+    font-size: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+
+.link-btn:hover {
+    color: #1e7e6f;
+}
 }

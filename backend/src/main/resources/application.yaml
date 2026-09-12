@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: starlift-backend
+  config:
+    import: optional:file:./application-local.properties
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/speakers_db}
+    username: ${DB_USERNAME:speakers_user}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-minutes: 60
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173}
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:8080}
+  telegram-bot-username: ${TELEGRAM_BOT_USERNAME:}

@@ -1,0 +1,414 @@
+[
+  {
+    "path": "mvnw.cmd",
+    "sha256": "4a361e1374a3e5ad6d03e18e9adc0cf181ac5058ac6203b76f0ba3b456b56481"
+  },
+  {
+    "path": "HELP.md",
+    "sha256": "04933c3f7a056a63eac4763b687a9def8f74f6dab25500033aee5dad8a47540d"
+  },
+  {
+    "path": "README.md",
+    "sha256": "b4de3bc4241c2f40af642e09f16d431f171423102dd66c586342ab49d9fddb85"
+  },
+  {
+    "path": "request.http",
+    "sha256": "d89c710c1e06f19d77437158e33eff79c1988237ab865a81c742dc007e733525"
+  },
+  {
+    "path": "pom.xml",
+    "sha256": "fbf149da5199e32c781406d23343da62f9a4d2ec4dade279afe26bd01771b804"
+  },
+  {
+    "path": ".gitattributes",
+    "sha256": "5775a77ad2f6d12dde053a3fb0cca4309189163f0888f4e7e984cd0ab327028b"
+  },
+  {
+    "path": "mvnw",
+    "sha256": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02"
+  },
+  {
+    "path": "db_init.sql",
+    "sha256": "8ec3823ac174ce91fb6ec65f6237d510f8325a1c8e64126dd0607e97c54ecffc"
+  },
+  {
+    "path": "НАЧНИ_ЗДЕСЬ.txt",
+    "sha256": "6f8781a41daaf9932b262215dfdf2a894960f3ccccd569a1dee0828493e64a66"
+  },
+  {
+    "path": "START.cmd",
+    "sha256": "06f832195f23a8aacc3c6335a9cac8eb35bbb99e567f8fb431ac35aa38c3b983"
+  },
+  {
+    "path": "start.ps1",
+    "sha256": "0c637442928b8b59177a56665e2815983448fd2ef02143583e5d3031c79ce547"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "63c80fb09bb5bac2bc5315e3fda00a80255be66394f9ec851e1efffc463d46e6"
+  },
+  {
+    "path": "docs/FRONTEND.md",
+    "sha256": "a9389e1702245b54411e6f458699208a2700eb3e0f2c4264237ddb457e1d148f"
+  },
+  {
+    "path": "docs/openapi.yaml",
+    "sha256": "75ddfa52abe23350477a8a925adedb23c8d77fa81ddf19e1286e6273a94f1f59"
+  },
+  {
+    "path": "docs/VALIDATION.md",
+    "sha256": "431e0b85db81fa5918e6196b71df0b8ddd81add338ec2ec2848adde8b9329246"
+  },
+  {
+    "path": "docs/test-results.txt",
+    "sha256": "e4c5f37f7066117e9cae75a748e722f17425e605469cc70421a321a29bb04bea"
+  },
+  {
+    "path": "docs/DECISIONS.md",
+    "sha256": "b6c57ca82360f996e39a6b7ab030c8e0e4c9b2c1bc951bf9079476af987647f0"
+  },
+  {
+    "path": "src/Main.java",
+    "sha256": "ad00faf9ff95f5fb5d6e07ed28f17fbf904a7f15946bc59d85696a05fcc05716"
+  },
+  {
+    "path": "src/test/resources/schema.sql",
+    "sha256": "1fbfa4415e8969de46263e8132ccf61768b620b1ec16596a611d476e4ba0da23"
+  },
+  {
+    "path": "src/test/resources/application-test.yaml",
+    "sha256": "5365ad0a72ffa64269e603f95ee11165fcf24016936873f192c596fb759560c9"
+  },
+  {
+    "path": "src/test/java/com/recruitspeakers/app/ApiSecurityIntegrationTests.java",
+    "sha256": "fbf4eec3ec3f776442f341665c466e0ce5da7404190b022d80069cc20efa8a05"
+  },
+  {
+    "path": "src/test/java/com/recruitspeakers/app/RecruitSpeakersApplicationTests.java",
+    "sha256": "401cf0e2ccff59bd9174fe877f6148a66f6a4d6bd8afe72b1f7b738e9dd2d489"
+  },
+  {
+    "path": "src/test/java/com/recruitspeakers/app/ContractIntegrationTests.java",
+    "sha256": "d918e2043eb20d5e49202bca2468316232d56ff89c73f2d19e5d01dca39c4834"
+  },
+  {
+    "path": "src/main/resources/application.yaml",
+    "sha256": "f8966968951e18a840ffc60cd726e766c0837d8f84b84581493da139e8e17d3a"
+  },
+  {
+    "path": "src/main/resources/static/nps.html",
+    "sha256": "06f8e76ac078be7299c1d4eda1cea6b8313fd743514234970bf42e297478ad8e"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/RecruitSpeakersApplication.java",
+    "sha256": "55fb75ecfd7b2b8d448e26b7c14dbca88b613647b504bfc11dbc7830ddac502b"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/repository/MatchCandidateRepository.java",
+    "sha256": "19ce90739dbbb59cb6bda7c4136ccc06c2b234a32f4b9e5de96c101d2f47990f"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/repository/MediaRepository.java",
+    "sha256": "e641fd79066aa7df107111b0423acb7398c86b933ca58a294ec5122293b125de"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/repository/SpeakerRepository.java",
+    "sha256": "f9a5c522a918ad18425104c3fe0d02a8e1f780d07335d082d48bf31f02134fab"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/repository/SpeakerTopicRepository.java",
+    "sha256": "306c40f4ecad1427d3aa9fad4981f4f33927c25fe73f04dc5001894d502f037e"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/repository/TalkRepository.java",
+    "sha256": "08e0251aff4cb56974c091edb1384acf9664914091487854479979ec3c4e7a7e"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/repository/UserRepository.java",
+    "sha256": "f6f1b9530ac2e58e00bcbb5ea6329f5b426b7c632e2c1f37828cdec6494d5f65"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/repository/ConferenceRepository.java",
+    "sha256": "063e72d001c7b483d45497fe12c3a199f2149ef09545ccd1ac85df8bae320a1b"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/repository/EvaluationRepository.java",
+    "sha256": "06c98d55a5cebcbf46f2aa9f59ca77b99d7e6cd2b268db877185c7469d59daab"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/repository/NpsRatingRepository.java",
+    "sha256": "8305971980db215855e06f72af8d7f0387e8b5c0be87e8066770786a23b63993"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/repository/PerformanceRepository.java",
+    "sha256": "ee2276e4dbaffa83c0d44591684e1345eb23b7ed44f69b9a76252259e495e5b6"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/CreateMediaRequest.java",
+    "sha256": "1854773ef508f13d9304286259256265ad573cb84256a0fa2a2f493e618aa734"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/MediaController.java",
+    "sha256": "0eb9adcb0c928a4798b42cdde9cd322f28a881244355a1670182edcdb2c8cb0c"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/CreateEvaluationRequest.java",
+    "sha256": "9047af4a5032e39b16abfe191675b21b346ab2b9c9d1863bdf950b706b76fa18"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/CreateNpsRatingRequest.java",
+    "sha256": "780bf1ad18d743e043284ad21aef6845429fcf7f3efd07d6fae4af084554ba86"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/DashboardController.java",
+    "sha256": "61221e1df74b23e7a2ee9c4b02ded8082aa2e4f0840f4fb3b26acfd8d5094b2b"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/CreateSpeakerRequest.java",
+    "sha256": "ee582006e1f4a8c735b70d984af68ebac44e8511fa93d6332377537ded93bbb3"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/CreateTalkRequest.java",
+    "sha256": "e8221c3750a714e29a9e0c03429aefca4cecd9e880f3abf335c7fa1c2164557f"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/UserController.java",
+    "sha256": "47efbe4f7cd62c716dd773d0ee13f9013f0008a9a48f924b1371dbdc2f238a26"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/QrController.java",
+    "sha256": "05f5fe032a87ab7379258b754b32825928e0785826c8f9234300585b5894e129"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/LoginRequest.java",
+    "sha256": "97ccc5781f51a6d314a2e77c2d2d7367f1277929117c9b07248f40cc8ff45d35"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/PerformanceController.java",
+    "sha256": "dc045d16afb26fe4bf6953e4b193786b1c6a044f4a8ec598038048a2e5682b3a"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/CreatePerformanceRequest.java",
+    "sha256": "cc4abfc9854a3987737e294ef999707d47a29e77014aed094b63d31b0c563d5d"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/PerformanceQrController.java",
+    "sha256": "ffd29d160b3dfa53472777a4cbc288f68c0fc194219486993185438abdde7cb8"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/EvaluationController.java",
+    "sha256": "28b7ce14f3ba4d7e65512135f4c291922de608edec3a7b145bf9acaaeae6609e"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/DashboardBlindSpotDto.java",
+    "sha256": "7bed849c772aa19f8e4dfbd538ab3179f1efdbf8206bec036b83b50d9bd2d44c"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/SpeakerController.java",
+    "sha256": "0c7c5606b677749f7a6dd260a9183e0910e22ff672f4e4240869059c19f2029a"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/RegisterRequest.java",
+    "sha256": "6196fbf4336100eb202115d355f67fa85b3ad4ac85de948c80c62893594efb76"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/SpeakerTopicController.java",
+    "sha256": "835c2cbc9f9d37ab1024a1afe92760b1fc7e78c2ae95a9e6d753ddf3e9779026"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/DashboardCandidateDto.java",
+    "sha256": "18fd40e5fc98c701be3460e31de53505c70dcb26aaf3cdb9899edf30f31cff55"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/CreateSpeakerTopicRequest.java",
+    "sha256": "33377f95451ab4d41b1ef5773209691da06b29106428671c8da1b1558aac10b5"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/CreateConferenceRequest.java",
+    "sha256": "a7132ed582edd76fa8b3b3e7511a03ad1abc7c2aa3d87afd0ee19d8922237ba1"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/TalkController.java",
+    "sha256": "479eea0808e5f10a98e848b059775aacd758318ce97e4c84e94846035821e115"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/AuthController.java",
+    "sha256": "4c0a41497b7c426452a2d6e68f129fb36735303f24b3deb60be2baae438b0f35"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/DashboardRatingDto.java",
+    "sha256": "005961cbf44f5d11cdc87985faa4e3e293034340b2095816119f36b0d138b951"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/CreateUserRequest.java",
+    "sha256": "d427aebee1e3ddad1f5833088a85db57e6870290e2586637a32bf02c5174a43f"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/SpeakerCardDto.java",
+    "sha256": "d7b57151692f7b866769b938d75a770be9fd7cf3d35a28697ec88af81e76f6f3"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/VerificationController.java",
+    "sha256": "0d72d61eb70f050662f96a99e84cdc20fcdd7dd511d8db54a0b7d6eb17843c6a"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/ConferenceController.java",
+    "sha256": "fd55c324f885373331ec0624a4d02eeab99ba8be16a1e6f21a5f14ede7d9fd40"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/MatchingController.java",
+    "sha256": "3d69226d7b97e0cba2d0940639531ba3bf13228c4a33cc6a1b06c1c0b619987d"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/MatchRequest.java",
+    "sha256": "c6d90000372cb01f3b8ec8d64fe428d53d65edb6777db511389b3583c9cbc0f6"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/VerifyPerformanceRequest.java",
+    "sha256": "94274882256e561cc3d312c50cbf87d7d53acc1448a69a037ee4a2f7dcf1f2f6"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/ChangePerformanceStatusRequest.java",
+    "sha256": "05603648d686805bd3c1cd94f88dc7e73647978b012576722f32d89576215fb7"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/ExportController.java",
+    "sha256": "d0e6bbd1f66fd467200afc6fa6c3a60fec8b35b2a0187a9dc116fe83f0ac8677"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/api/NpsRatingController.java",
+    "sha256": "b5fb1bf752e4ebfe51cef5a2fc8c37bf285bcfcd2f4b3b9e45b2d7a025325ca5"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/domain/Evaluation.java",
+    "sha256": "9ac1954f89e2ba019eeb241bf01d91bf8bd5e35ff8ec758abedf0de3a3399ad9"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/domain/Speaker.java",
+    "sha256": "21ddcf91c25e2afe503c805e1ac5e00cafc33829ec08eaff263b70ebebe78efe"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/domain/User.java",
+    "sha256": "28408352a4d90ea6a454f31469f9a0ee37462be2c5b8bf168c50b665f9fb1c61"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/domain/Performance.java",
+    "sha256": "e2c8fe3094d382ff6197c44be8df29f928c5a0f4ec32070f65dd603e3fdeafe4"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/domain/Conference.java",
+    "sha256": "0f776d8e79c136133a9a459d0fb1827eddeb0abbe4caeb0d7540bb3346b80f6a"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/domain/Media.java",
+    "sha256": "5209cad2512238fb88cb94a351d9aecf8c892c05622034940091115b582afa7b"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/domain/SpeakerTopic.java",
+    "sha256": "389598921f33938317ec68fa958ded3de1686b3f1dff95130662413e1fd69296"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/domain/MatchCandidate.java",
+    "sha256": "99866766166bb2d62d319f662f2ca372c915f04ba2f5cbd0b79acfdd23c58ca4"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/domain/Talk.java",
+    "sha256": "a3024d1003ba0eabe29f9abe4d8e84e969e1efd8efae33da260d01cd2de165d6"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/domain/UserRole.java",
+    "sha256": "ff068b27345366f9834093783637ba4ff4fe8ff7e9d04cf54fda7275648398fa"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/domain/NpsRating.java",
+    "sha256": "9cc9ea070e2d0238fc6d36c6a928dcc08b868aaec988b5aca64aa9397714dcea"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/domain/PerformanceStatus.java",
+    "sha256": "a1afaec5b64736b4adc52169b213e29bc7d99849d1b36b72799725948354865c"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/error/ApiError.java",
+    "sha256": "ac76e1c1db8e1ac1067bf4f780081f7ffd559b73448e6e149586f755d22aa033"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/error/GlobalExceptionHandler.java",
+    "sha256": "cc5658880ffd9d5a83cbb93995ca5c155f0bd0bfda5e11f28b5d0ff9f4f4af94"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/error/ConflictException.java",
+    "sha256": "6813b3aea1455bd0fb34e773492d41861fee6feb18ac75c79873014abe7c5985"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/EvaluationService.java",
+    "sha256": "446d3535cbe21f5b2a0163b743d99d7355c3fced7accc6736b08b9913fe5c683"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/PerformanceStatusTransition.java",
+    "sha256": "f296d9a3a0c861e7d16ae439d85aa33ba4ceb6b9ffa1ab3027682be0b94db385"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/NpsRatingService.java",
+    "sha256": "3f60ea6c630071a09e4b6f58aef0d6c19c3099deaa95a3a82aa650900f0b6f34"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/MatchingService.java",
+    "sha256": "e882953880c58cd389fd57a8dad42a1220557870421d0945ea079850faa3ad25"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/UserService.java",
+    "sha256": "c8d33fb9f028ee353b1e330f95888de25b7cf519bec41101149c35401e3d654c"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/TalkService.java",
+    "sha256": "ec25dfba3840a4f7b82662d698ff74abb3e0d014130ad13190d4b5690b71d85a"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/QrService.java",
+    "sha256": "6853beaf790ab7cf1d5cd6488d1d3df494a23e35d4185c964ec552a8968ae73d"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/PerformanceService.java",
+    "sha256": "2873c1c6bfa0ad39ca93b27259ec04714b2837cbe6dd4b2b8e7262e9d3586ab6"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/SpeakerTopicService.java",
+    "sha256": "66c629adbb1c62ee8f596e8aa18f9e03ceec50584a521dfc50403f26328e7781"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/ExportService.java",
+    "sha256": "31662ce287e10cc626ec9fb432140c45e398ecf35738328afbacad5eebc80380"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/SpeakerService.java",
+    "sha256": "b76d9b87526d835bbc8c875fc79a92f94e4c1bb07701834a334af87ad47b2574"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/ConferenceService.java",
+    "sha256": "ba4a0f811ab4aa02d51a8265a1980c427d0cd807e2d4252d999267974793d057"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/MediaService.java",
+    "sha256": "40987dfc23643a6a9d070e7b5cb6ebc181df1c8d8002bf0ef626988cffbe7f75"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/AuthService.java",
+    "sha256": "bbbacf0a0d8cbc99dd271a732b8e5f473d15c0fe1c56f90f96a42fd6c7a5c763"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/DashboardService.java",
+    "sha256": "28c9b0145a67aa9ee1c757bf67b48fa9adfe1ac179220528959a7e26b8cccfb2"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/service/VerificationService.java",
+    "sha256": "9377b53577feed448627d5a624c9347a793fbce3622e73389a5954f16b118fa6"
+  },
+  {
+    "path": "src/main/java/com/recruitspeakers/app/config/SecurityConfig.java",
+    "sha256": "21b478b9c8d33f4c341e021bd6b6cfb0c44c869ba99c0edd3e269a43074e8d64"
+  },
+  {
+    "path": ".mvn/wrapper/maven-wrapper.properties",
+    "sha256": "b0ffaf47bfff05e4f8d05fdc32936382b3dff70efc6e8a480c42ae49aa04dc93"
+  }
+]

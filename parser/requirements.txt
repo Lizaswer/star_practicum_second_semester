@@ -1,0 +1,5 @@
+httpx==0.28.1
+feedparser==6.0.14
+beautifulsoup4>=4.12
+apscheduler==3.11.3
+python-dotenv==1.2.3

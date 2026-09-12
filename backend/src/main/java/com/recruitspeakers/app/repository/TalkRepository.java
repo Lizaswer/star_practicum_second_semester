@@ -1,0 +1,17 @@
+package com.recruitspeakers.app.repository;
+
+import com.recruitspeakers.app.domain.Talk;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface TalkRepository extends CrudRepository<Talk, Long> {
+
+    List<Talk> findByConferenceId(Long conferenceId);
+
+    List<Talk> findBySpeakerId(Long speakerId);
+
+    List<Talk> findByStatus(String status);
+}

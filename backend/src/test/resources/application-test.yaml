@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:starlift;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ''
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+app:
+  jwt:
+    secret: test-only-secret-for-starlift-at-least-32-bytes

@@ -1,32 +1,30 @@
 import "./style.css"
 
-const Header = () => {
-  return ( 
-    
+const TABS = [
+  { key: 'rating', icon: 'fa-trophy', label: 'Рейтинг спикеров' },
+  { key: 'candidates', icon: 'fa-user-plus', label: 'Кандидаты на продвижение' },
+  { key: 'external', icon: 'fa-globe', label: 'Внешний след' },
+  { key: 'blindspots', icon: 'fa-eye-slash', label: 'Слепые зоны' },
+  { key: 'topics', icon: 'fa-chart-pie', label: 'Тематический профиль' },
+  { key: 'media', icon: 'fa-photo-video', label: 'Медиатека' },
+];
+
+const Header = ({ activeTab, onTabChange }) => {
+  return (
     <div className="dashboard-curve">
-        <div className="tabs-container" id="tabsContainer">
-          <button className="tab-btn active" data-tab="rating">
-            <i className="fas fa-trophy"></i> Рейтинг спикеров
+      <div className="tabs-container" id="tabsContainer">
+        {TABS.map((tab) => (
+          <button
+            key={tab.key}
+            className={`tab-btn ${activeTab === tab.key ? 'active' : ''}`}
+            onClick={() => onTabChange(tab.key)}
+          >
+            <i className={`fas ${tab.icon}`}></i> {tab.label}
           </button>
-          <button className="tab-btn" data-tab="candidates">
-            <i className="fas fa-user-plus"></i> Кандидаты на продвижение
-          </button>
-          <button className="tab-btn" data-tab="external">
-            <i className="fas fa-globe"></i> Внешний след
-          </button>
-          <button className="tab-btn" data-tab="blindspots">
-            <i className="fas fa-eye-slash"></i> Слепые зоны
-          </button>
-          <button className="tab-btn" data-tab="topics">
-            <i className="fas fa-chart-pie"></i> Тематический профиль
-          </button>
-          <button className="tab-btn" data-tab="media">
-            <i className="fas fa-photo-video"></i> Медиатека
-          </button>
-        </div>
+        ))}
       </div>
-    );
+    </div>
+  );
 }
 
-        
 export default Header;

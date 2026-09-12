@@ -1,9 +1,22 @@
-import { getCandidates } from '../data/speakersData';
+import { useState, useEffect } from 'react';
+import { getCandidates } from '../api/speakers';
 
 const Candidates = () => {
-  const candidatesList = getCandidates();
+  const [candidatesList, setCandidatesList] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  return ( 
+  useEffect(() => {
+    getCandidates()
+      .then(setCandidatesList)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <div style={{ padding: '20px' }}>Загрузка...</div>;
+  if (error) return <div style={{ padding: '20px' }}>Ошибка загрузки: {error}</div>;
+
+  return (
     <div id="candidates-tab" className="tab-content" style={{padding: '20px'}}>
       <div className="hero-section">
         <h1>

@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: com.recruitspeakers.app.ApiSecurityIntegrationTests
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in com.recruitspeakers.app.ApiSecurityIntegrationTests
+
+-------------------------------------------------------------------------------
+Test set: com.recruitspeakers.app.ContractIntegrationTests
+-------------------------------------------------------------------------------
+Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.609 s -- in com.recruitspeakers.app.ContractIntegrationTests
+
+-------------------------------------------------------------------------------
+Test set: com.recruitspeakers.app.RecruitSpeakersApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.353 s -- in com.recruitspeakers.app.RecruitSpeakersApplicationTests
+
+BUILD SUCCESS — clean verify, JDK 21

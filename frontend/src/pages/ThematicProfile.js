@@ -1,11 +1,21 @@
-import { useState } from 'react';
-import { speakersData } from '../data/speakersData';
+import { useState, useEffect } from 'react';
+import { getSpeakersRating } from '../api/speakers';
 
 const ThematicProfile = () => {
+  const [speakers, setSpeakers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [expandedTopics, setExpandedTopics] = useState({});
-  
+
+  useEffect(() => {
+    getSpeakersRating()
+      .then(setSpeakers)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
   const getSpeakersByTopic = (topic) => {
-    return speakersData.filter(speaker => 
+    return speakers.filter(speaker =>
       speaker.topics && speaker.topics.includes(topic)
     );
   };
@@ -16,7 +26,10 @@ const ThematicProfile = () => {
 
   const topics = ["Data Science", "Backend", "AI/ML", "Mobile", "Frontend", "DevOps"];
 
-  return ( 
+  if (loading) return <div style={{ padding: '20px' }}>Загрузка...</div>;
+  if (error) return <div style={{ padding: '20px' }}>Ошибка загрузки: {error}</div>;
+
+  return (
     <div id="topics-tab" className="tab-content" style={{padding: '20px'}}>
       <div className="hero-section">
         <h1><i className="fas fa-chart-pie"></i> Тематический профиль</h1>
@@ -37,8 +50,8 @@ const ThematicProfile = () => {
       </div>
 
       {topics.map((topic) => {
-        const speakers = getSpeakersByTopic(topic);
-        if (speakers.length === 0) return null;
+        const topicSpeakers = getSpeakersByTopic(topic);
+        if (topicSpeakers.length === 0) return null;
         
         return (
           <div key={topic} style={{marginTop: '2rem'}}>
@@ -52,13 +65,13 @@ const ThematicProfile = () => {
               justifyContent: 'space-between',
               alignItems: 'center'
             }} onClick={() => toggleTopic(topic)}>
-              {topic} ({speakers.length})
+              {topic} ({topicSpeakers.length})
               <span>{expandedTopics[topic] ? '▲' : '▼'}</span>
             </h2>
             
             {expandedTopics[topic] !== false && (
               <div className="speakers-grid">
-                {speakers.map((speaker) => (
+                {topicSpeakers.map((speaker) => (
                   <div className="speaker-card" key={speaker.id}>
                     <div className="card-header">
                       <span className="speaker-name">{speaker.name}</span>
